@@ -1,0 +1,52 @@
+<div class="container mt-4">
+    <% if (flashMessage && flashMessage.length) { %>
+        <div class="alert alert-danger">
+            <%= flashMessage %>
+        </div>
+        <% } %>
+
+            <h2>Memberships</h2>
+
+            <table class="table table-bordered table-striped mt-3 align-middle">
+                <thead>
+                    <tr>
+                        <th style="width:60px;">ID</th>
+                        <th>Name</th>
+                        <th style="width:120px;">Min Items</th>
+                        <th style="width:120px;">Max Items</th>
+                        <th style="width:160px;">Discount %</th>
+                        <th style="width:120px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (memberships && memberships.length) { %>
+                        <% memberships.forEach(m=> { %>
+                            <tr>
+                                <td>
+                                    <%= m.id %>
+                                </td>
+                                <td>
+                                    <%= m.name %>
+                                </td>
+                                <td>
+                                    <%= m.min_items %>
+                                </td>
+                                <td>
+                                    <%= (m.max_items===null || m.max_items===undefined) ? '-' : m.max_items %>
+                                </td>
+                                <td>
+                                    <%= m.discount_percent %>
+                                </td>
+                                <td>
+                                    <a class="btn btn-sm btn-primary" href="/memberships/<%= m.id %>/edit">Edit</a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="6" class="text-center">No memberships found.</td>
+                                    </tr>
+                                    <% } %>
+                </tbody>
+            </table>
+</div>

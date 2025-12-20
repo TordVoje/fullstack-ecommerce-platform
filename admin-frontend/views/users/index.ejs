@@ -1,0 +1,63 @@
+<div class="container mt-4">
+    <% if (flashMessage && flashMessage.length) { %>
+        <div class="alert alert-danger">
+            <%= flashMessage %>
+        </div>
+        <% } %>
+            <% if (typeof debugError !=='undefined' && debugError) { %>
+                <pre class="alert alert-warning"><%= debugError %></pre>
+                <% } %>
+                    <h2>Users</h2>
+
+                    <table class="table table-bordered table-striped mt-3 align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width:60px;">ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th style="width:120px;">Role</th>
+                                <th style="width:140px;">Membership</th>
+                                <th style="width:240px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (users && users.length) { %>
+                                <% users.forEach(u=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= u.id %>
+                                        </td>
+                                        <td>
+                                            <%= u.username %>
+                                        </td>
+                                        <td>
+                                            <%= u.email %>
+                                        </td>
+                                        <td>
+                                            <%= u.Role ? u.Role.name : 'User' %>
+                                        </td>
+                                        <td>
+                                            <%= u.Membership ? u.Membership.name : 'Bronze' %>
+                                        </td>
+                                        <td>
+                                            <form action="/users/<%= u.id %>/role" method="POST" class="d-flex gap-2">
+                                                <select name="roleName" class="form-select form-select-sm"
+                                                    style="width:auto;">
+                                                    <option value="User" <%=(u.Role && u.Role.name==='User' )
+                                                        ? 'selected' : '' %>>User</option>
+                                                    <option value="Admin" <%=(u.Role && u.Role.name==='Admin' )
+                                                        ? 'selected' : '' %>>Admin</option>
+                                                </select>
+                                                <button class="btn btn-sm btn-primary">Update</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                        <% } else { %>
+                                            <tr>
+                                                <td colspan="6" class="text-center">No users found.</td>
+                                            </tr>
+                                            <% } %>
+                        </tbody>
+                    </table>
+</div>

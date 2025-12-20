@@ -1,0 +1,59 @@
+<div class="container mt-4">
+    <h2>Order <%= order.order_number %>
+    </h2>
+
+    <p><strong>User:</strong>
+        <%= order.username %> (<%= order.email %>)
+    </p>
+    <p><strong>Status:</strong>
+        <%= order.status %>
+    </p>
+
+    <form class="mb-4" action="/orders/<%= order.id %>/status" method="POST">
+        <label>Status</label>
+        <select name="status" class="form-control w-25 d-inline">
+            <% ['In Progress','Ordered','Completed'].forEach(s=> { %>
+                <option value="<%= s %>" <%=s===order.status ? 'selected' : '' %>>
+                    <%= s %>
+                </option>
+                <% }) %>
+        </select>
+        <button class="btn btn-success ms-2">Update</button>
+    </form>
+
+    <h4>Items</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Unit Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% order.items.forEach(i=> { %>
+                <tr>
+                    <td>
+                        <%= i.product_name %>
+                    </td>
+                    <td>$<%= i.unit_price %>
+                    </td>
+                    <td>
+                        <%= i.quantity %>
+                    </td>
+                    <td>$<%= i.line_total %>
+                    </td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>
+
+    <p><strong>Total Items:</strong>
+        <%= order.total_items %>
+    </p>
+    <p><strong>Subtotal:</strong> $<%= order.subtotal %>
+    </p>
+
+    <a class="btn btn-secondary mt-3" href="/orders">Back</a>
+</div>

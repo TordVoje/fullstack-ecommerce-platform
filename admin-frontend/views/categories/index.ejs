@@ -1,0 +1,39 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2>Categories</h2>
+      <a href="/categories/create" class="btn btn-primary">Add Category</a>
+    </div>
+  
+    <% if (categories.length === 0) { %>
+      <div class="alert alert-info">No categories found.</div>
+    <% } else { %>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th style="width: 200px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% categories.forEach(c => { %>
+            <tr>
+              <td><%= c.id %></td>
+              <td><%= c.name %></td>
+              <td>
+                <a href="/categories/<%= c.id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+                <a
+                  href="/categories/<%= c.id %>/delete"
+                  class="btn btn-sm btn-danger"
+                  onclick="return confirm('Delete this category?')"
+                >
+                  Delete
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+  

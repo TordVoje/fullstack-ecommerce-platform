@@ -1,0 +1,125 @@
+<div class="container mt-4">
+    <% if (flashMessage && flashMessage.length) { %>
+        <div class="alert alert-danger">
+            <%= flashMessage %>
+        </div>
+        <% } %>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2>Products</h2>
+                <a href="/products/create" class="btn btn-primary">Add Product</a>
+            </div>
+
+            <!-- Search form -->
+            <form class="row g-2 mb-3" method="GET" action="/products">
+                <div class="col-md-4">
+                    <input type="text" name="q" class="form-control" placeholder="Search..." value="<%= q || '' %>" />
+                </div>
+                <div class="col-md-3">
+                    <select name="type" class="form-select">
+                        <option value="name" <%=type==='name' ? 'selected' : '' %>>By Name</option>
+                        <option value="brand" <%=type==='brand' ? 'selected' : '' %>>By Brand</option>
+                        <option value="category" <%=type==='category' ? 'selected' : '' %>>By Category</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <button class="btn btn-secondary me-2" type="submit">Search</button>
+                    <a href="/products" class="btn btn-outline-secondary">Clear</a>
+                </div>
+            </form>
+
+            <!-- Products table -->
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Brand</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Deleted?</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (products && products.length) { %>
+                        <% products.forEach(p=> { %>
+                            <tr>
+                                <td>
+                                    <%= p.id %>
+                                </td>
+                                <td>
+                                    <%= p.name %>
+                                </td>
+                                <td>
+                                    <%= p.brand %>
+                                </td>
+                                <td>
+                                    <%= p.category %>
+                                </td>
+                                <td>€ <%= Number(p.unit_price).toFixed(2) %>
+                                </td>
+                                <td>
+                                    <%= p.quantity %>
+                                </td>
+                                <td>
+                                    <% if (p.is_deleted) { %>
+                                        <span class="badge bg-danger">Yes</span>
+                                        <% } else { %>
+                                            <span class="badge bg-success">No</span>
+                                            <% } %>
+                                </td>
+                                <td>
+                                    <a href="/products/<%= p.id %>/edit" class="btn btn-sm btn-warning me-1">Edit</a>
+                                    <a href="/products/<%= p.id %>/delete" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure you want to delete this product?');">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            <% }) %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="8" class="text-center">No products found.</td>
+                                    </tr>
+                                    <% } %>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <% const p=pagination || { page: 1, limit: 10, total: 0, totalPages: 0 }; %>
+
+                <% if (p.totalPages && p.totalPages> 1) { %>
+                    <nav aria-label="Products pagination">
+                        <ul class="pagination">
+                            <% if (p.page> 1) { %>
+                                <li class="page-item">
+                                    <a class="page-link"
+                                        href="/products?page=<%= p.page - 1 %>&q=<%= q || '' %>&type=<%= type || 'name' %>">
+                                        Previous
+                                    </a>
+                                </li>
+                                <% } %>
+
+                                    <% for (let i=1; i <=p.totalPages; i++) { %>
+                                        <li class="page-item <%= i === p.page ? 'active' : '' %>">
+                                            <a class="page-link"
+                                                href="/products?page=<%= i %>&q=<%= q || '' %>&type=<%= type || 'name' %>">
+                                                <%= i %>
+                                            </a>
+                                        </li>
+                                        <% } %>
+
+                                            <% if (p.page < p.totalPages) { %>
+                                                <li class="page-item">
+                                                    <a class="page-link"
+                                                        href="/products?page=<%= p.page + 1 %>&q=<%= q || '' %>&type=<%= type || 'name' %>">
+                                                        Next
+                                                    </a>
+                                                </li>
+                                                <% } %>
+                        </ul>
+                    </nav>
+                    <% } %>
+</div>

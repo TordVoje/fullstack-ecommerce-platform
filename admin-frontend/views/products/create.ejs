@@ -1,0 +1,114 @@
+<div class="container mt-4">
+    <% if (flashMessage && flashMessage.length) { %>
+        <div class="alert alert-danger">
+            <%= flashMessage %>
+        </div>
+        <% } %>
+
+            <h2>Add New Product</h2>
+
+            <form action="/products/create" method="POST" class="mt-3">
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" name="name" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label>Description</label>
+                    <textarea name="description" class="form-control" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Price</label>
+                    <input type="number" name="price" class="form-control" step="0.01" required />
+                </div>
+
+                <div class="mb-3">
+                    <label>Stock (Quantity)</label>
+                    <input type="number" name="stock" class="form-control" required />
+                </div>
+
+                < <div class="mb-3">
+                    <label>Image URL (auto-filled after upload or paste manually)</label>
+                    <input type="text" name="image" id="imageUrl" class="form-control" required />
+</div>
+
+<div class="mb-3">
+    <label>Upload Image File (optional)</label>
+    <input type="file" id="imageFile" class="form-control" accept="image/*" />
+    <small id="uploadStatus" class="form-text text-muted"></small>
+</div>
+
+<div class="mb-3">
+    <label>Brand</label>
+    <select name="brandId" class="form-control" required>
+        <option value="">Select brand</option>
+        <% (brands || []).forEach(b=> { %>
+            <option value="<%= b.id %>">
+                <%= b.name %>
+            </option>
+            <% }); %>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Category</label>
+    <select name="categoryId" class="form-control" required>
+        <option value="">Select category</option>
+        <% (categories || []).forEach(c=> { %>
+            <option value="<%= c.id %>">
+                <%= c.name %>
+            </option>
+            <% }); %>
+    </select>
+</div>
+
+<button class="btn btn-success">Create Product</button>
+</form>
+
+<script>
+    (function () {
+        const uploadInput = document.getElementById('imageFile');
+        const imageUrlInput = document.getElementById('imageUrl');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const apiToken = "<%= token %>";
+
+        if (!uploadInput) return;
+
+        uploadInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            uploadStatus.textContent = 'Uploading image...';
+
+            try {
+                const res = await fetch('http://localhost:3000/products/upload-image', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${apiToken}`
+                        // ❗ Do NOT set Content-Type here, browser sets multipart boundary automatically
+                    },
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (data.status === 'success' && data.data && data.data.url) {
+                    imageUrlInput.value = data.data.url;
+                    uploadStatus.textContent = 'Image uploaded successfully';
+                } else {
+                    console.error('Upload error response:', data);
+                    uploadStatus.textContent = data.data?.result || 'Upload failed';
+                }
+            } catch (err) {
+                console.error('Upload error:', err);
+                uploadStatus.textContent = 'Upload error';
+            }
+        });
+    })();
+</script>
+
+</div>

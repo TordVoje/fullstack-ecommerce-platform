@@ -1,0 +1,66 @@
+<div class="container mt-4">
+    <h2 class="mb-4">Dashboard</h2>
+  
+    <% if (!stats) { %>
+      <div class="alert alert-danger">Failed to load dashboard stats.</div>
+    <% } else { %>
+  
+    <div class="row g-3 mb-4">
+      <% const cards = [
+        ['Users', stats.totals.users],
+        ['Admins', stats.totals.admins],
+        ['Products', stats.totals.products],
+        ['Active Products', stats.totals.activeProducts],
+        ['Low Stock', stats.totals.lowStockProducts],
+        ['Orders', stats.totals.orders],
+      ]; %>
+  
+      <% cards.forEach(c => { %>
+        <div class="col-md-4 col-lg-3">
+          <div class="card shadow-sm p-3 text-center">
+            <h6 class="text-muted"><%= c[0] %></h6>
+            <h3><%= c[1] %></h3>
+          </div>
+        </div>
+      <% }) %>
+  
+      <div class="col-md-4 col-lg-3">
+        <div class="card shadow-sm p-3 text-center">
+          <h6 class="text-muted">Revenue</h6>
+          <h3><%= stats.totals.revenue.toFixed(2) %></h3>
+        </div>
+      </div>
+    </div>
+  
+    <h4 class="mt-4">Recent Orders</h4>
+  
+    <table class="table table-striped mt-2">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Order #</th>
+          <th>User</th>
+          <th>Status</th>
+          <th>Items</th>
+          <th>Subtotal</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% stats.recentOrders.forEach(o => { %>
+          <tr>
+            <td><%= o.id %></td>
+            <td><%= o.order_number %></td>
+            <td><%= o.username %></td>
+            <td><%= o.status %></td>
+            <td><%= o.total_items %></td>
+            <td><%= Number(o.subtotal).toFixed(2) %></td>
+            <td><%= o.created_at %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  
+    <% } %>
+  </div>
+  

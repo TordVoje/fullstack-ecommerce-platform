@@ -1,0 +1,16 @@
+const express = require('express');
+const {
+  listUsers,
+  updateUserRole,
+} = require('../controllers/userController');
+
+const { authenticate, requireAdmin } = require('../middleware/authMiddleware');
+const router = express.Router();
+
+// GET /users (Admin only)
+router.get('/', authenticate, requireAdmin, listUsers);
+
+// PUT /users/:id/role (Admin only)
+router.put('/:id/role', authenticate, requireAdmin, updateUserRole);
+
+module.exports = router;

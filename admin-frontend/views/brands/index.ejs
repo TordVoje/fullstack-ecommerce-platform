@@ -1,0 +1,39 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Brands</h2>
+        <a href="/brands/create" class="btn btn-primary">Add Brand</a>
+    </div>
+
+    <% if (brands.length===0) { %>
+        <div class="alert alert-info">No brands found.</div>
+        <% } else { %>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th style="width: 200px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% brands.forEach(b=> { %>
+                        <tr>
+                            <td>
+                                <%= b.id %>
+                            </td>
+                            <td>
+                                <%= b.name %>
+                            </td>
+                            <td>
+                                <a href="/brands/<%= b.id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="/brands/<%= b.id %>/delete" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Delete this brand?')">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </tbody>
+            </table>
+            <% } %>
+</div>
