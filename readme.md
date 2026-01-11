@@ -1,21 +1,19 @@
-# Noroff EP – E-commerce Project
+# Full-Stack E-commerce Application
+
+A full-stack e-commerce application featuring a backend API, an admin
+management panel, and a customer-facing storefront.
+
+The system supports products, users, orders, memberships, authentication,
+and role-based access control.
+This project was completed as part of an exam and reflects my ability to design and implement a structured full-stack application.
 
 ## Project Overview
-This project is a full-stack e-commerce application developed as part of the Noroff Exam Project.
-It includes a backend API, an admin management panel, and a customer-facing storefront.
+The application is built with a clear separation between backend logic,
+administrative tools, and the public storefront.
 
-The system supports products, users, orders, memberships, authentication, and role-based access control.
-
----
-
-## Project Structure
-This repository contains three applications:
-
-- `/noroff-ep-ecommerce/backend` – Backend API (Node.js + Express + MySQL)
-- `/admin-frontend` – Admin panel (Express + EJS)
-- `/front-end` – Customer storefront
-
----
+It focuses on maintainable architecture, relational data modeling, and
+real-world e-commerce concepts such as historical order accuracy and role
+management.
 
 ## Technologies Used
 
@@ -26,7 +24,7 @@ This repository contains three applications:
 - Sequelize ORM
 - JWT Authentication
 
-### Admin Frontend
+### Admin Panel
 - Express
 - EJS Templates
 - Axios
@@ -37,10 +35,10 @@ This repository contains three applications:
 - HTML / CSS
 - Fetch API
 
----
 
 ## Database Design
-The database follows **3rd Normal Form (3NF)** and is designed to preserve historical accuracy.
+The database follows Third Normal Form (3NF) and is designed to preserve
+historical accuracy.
 
 Main tables include:
 - users
@@ -54,21 +52,42 @@ Main tables include:
 - orders
 - order_items
 
-Orders and order items store snapshot values (product name, price, membership discount) to ensure data integrity even if products or memberships change later.
-
----
-
-## Running the Backend
-```bash
-cd noroff-ep-ecommerce/backend
-npm install
-npm run dev
-Backend runs on http://localhost:3000
+Orders and order items store snapshot values (product name, price, membership
+discount) to ensure data integrity even if products or memberships change
+after the order is placed.
 
 
-## Running the Frontend
-cd front-end
-npm install
-npm run dev
+## What This Project Demonstrates
+- Full-stack application architecture
+- RESTful API design
+- Authentication and role-based access control
+- Relational database modeling
+- Separation of concerns between backend, admin tools, and storefront
+- Handling real-world data consistency challenges
 
 
+## Running the Project Locally
+
+### Backend
+
+    cd backend
+    npm install
+    npm run dev
+
+Backend runs on:
+http://localhost:3000
+
+### Frontend (Storefront)
+
+    cd front-end
+    npm install
+    npm run dev
+
+Frontend runs on:
+http://localhost:3001
+
+## Possible Improvements
+- Add automated tests
+- Improve error handling and validation
+- Implement pagination and filtering
+- Add persistent user sessions
